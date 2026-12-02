@@ -27,10 +27,22 @@ export const Route = createFileRoute("/")({
 });
 
 const POINTS = [
-  { icon: ListChecks, title: "10 daily rules", text: "Tick what you kept. Two minutes each night." },
-  { icon: Flame, title: "Streaks that mean it", text: "Every reviewed day counts. A missed day resets." },
+  {
+    icon: ListChecks,
+    title: "10 daily rules",
+    text: "Tick what you kept. Two minutes each night.",
+  },
+  {
+    icon: Flame,
+    title: "Streaks that mean it",
+    text: "Every reviewed day counts. A missed day resets.",
+  },
   { icon: CalendarDays, title: "See your history", text: "Calendar, weekly and monthly reports." },
-  { icon: Lock, title: "Yours alone", text: "No feeds, no sharing. Only you can see your records." },
+  {
+    icon: Lock,
+    title: "Yours alone",
+    text: "No feeds, no sharing. Only you can see your records.",
+  },
 ];
 
 function Index() {

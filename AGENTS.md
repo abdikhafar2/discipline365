@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The 10 rules live in `src/lib/discipline.ts` (`RULES`); their ids are the keys of `daily_reviews.completed_rules` and are validated by a database trigger. Why: renaming an id without a migration breaks saved history.
+- All scoring, streak, week and month maths are pure functions in `src/lib/discipline.ts`, tested in `src/test/discipline.test.ts`. Why: reports must come from saved records, never from values computed ad hoc in pages.
+- Data access is browser-side through `src/lib/data.ts` under RLS; signed-in pages live in `src/routes/_authenticated/` (client-only gate). Why: every row is private to its owner and the session lives in the browser.
+- `completion_percentage` is set by the database trigger, not the client. Why: the stored score can never disagree with the ticked rules.
+- Dates are local `yyyy-MM-dd` keys (`toDateKey`); never derive a review date from a UTC timestamp. Why: the day resets at the user's midnight.
+- Reminders run only while the app is open (`use-review-reminder`); there is no push service. Why: do not claim background notifications.

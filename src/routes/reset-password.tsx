@@ -128,7 +128,11 @@ function ResetPasswordPage() {
                   {error}
                 </p>
               ) : null}
-              <Button type="submit" disabled={busy} className="h-11 w-full rounded-xl font-semibold">
+              <Button
+                type="submit"
+                disabled={busy}
+                className="h-11 w-full rounded-xl font-semibold"
+              >
                 {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
                 Save new password
               </Button>
